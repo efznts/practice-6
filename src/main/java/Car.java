@@ -1,4 +1,3 @@
-// Машина: к массе добавляется 70 кг на каждого пассажира
 public class Car extends Body {
     private int passengers;
 

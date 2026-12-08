@@ -1,16 +1,6 @@
 import java.util.List;
 import java.util.Map;
 
-/*
- * Предметная область: кинетическая энергия движущихся тел.
- *
- * EnergyLevel (enum) - уровень энергии: низкая, средняя, высокая.
- *   У каждого уровня есть название и граница энергии.
- * Measurement (record) - результат измерения: название, энергия, уровень.
- *   После создания не меняется, умеет сортироваться по энергии.
- * EnergyReport - сценарии: измерить, отсортировать, посчитать по уровням,
- *   дать совет (switch по enum).
- */
 public class Main {
     public static void main(String[] args) {
         Body[] bodies = {
@@ -29,14 +19,12 @@ public class Main {
             System.out.println("Уровень " + level.getTitle() + ": " + counts.get(level));
         }
 
-        // запись сама умеет toString и equals
         System.out.println();
         Measurement first = list.get(0);
         Measurement same = new Measurement(first.name(), first.energy(), first.level());
         System.out.println(first);
         System.out.println("equals: " + first.equals(same));
 
-        // запись не меняется: если энергия другая, создаём новую
         Measurement faster = new Measurement(first.name(), 5000, EnergyLevel.of(5000));
         System.out.println("Новое измерение: " + faster);
     }
